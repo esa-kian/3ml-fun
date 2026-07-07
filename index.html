@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09000f" />
+  <title>3ML FUN</title>
+</head>
+
+<body>
+  <div id="game">
+    <canvas id="scene"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="top-bar">
+        <div class="brand">
+          <span class="brand-kicker">WAREHOUSE 09</span>
+          <strong>3ML FUN</strong>
+        </div>
+        <div class="vibe-panel">
+          <div class="vibe-label">
+            <span>ROOM VIBE</span>
+            <strong id="vibe-value">78%</strong>
+          </div>
+          <div class="meter">
+            <div id="vibe-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="objective-panel">
+        <span class="eyebrow">CURRENT SIGNAL</span>
+        <p id="objective-text">Talk to people in the smoking area or WC. Some are carrying.</p>
+          <div class="objective-stats">
+            <span>REVIVED <strong id="revived-value">0 / 20</strong></span>
+            <span>CHARGES <strong id="charge-value">0 / 4</strong></span>
+          </div>
+          <div class="zone-readout">ZONE <strong id="zone-value">MAIN FLOOR</strong></div>
+        </div>
+
+      <div id="radio-panel" class="radio-panel" data-state="connecting" style="display: none;">
+        <div class="radio-heading">
+          <span class="eyebrow">LIVE TRANSMISSION</span>
+          <strong id="radio-status">CONNECTING TO ROB HANLON</strong>
+        </div>
+        <iframe
+          id="soundcloud-player"
+          title="Rob Hanlon - 3 Deck Hypnotic Techno - Radio Clubsoundz France 13/03/2026 on SoundCloud"
+          width="100%"
+          height="112"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Frobert-hanlon-440221024%2Frob-hanlon-3-deck-hypnotic-4&amp;color=%23c9ff2e&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
+        ></iframe>
+      </div>
+
+      <div id="target-card" class="target-card">
+        <span id="target-tag">NO SIGNAL</span>
+        <strong id="target-name">SCAN THE CROWD</strong>
+        <small id="target-distance">Move closer to interact</small>
+      </div>
+
+      <div id="crosshair"><i></i><b></b></div>
+      <div id="interaction-prompt"><kbd>E</kbd><span id="interaction-text">COLLECT CHARGE</span></div>
+
+      <div class="controls">
+        <span><kbd>WASD</kbd> MOVE</span>
+        <span><kbd>SHIFT</kbd> PUSH</span>
+        <span><kbd>E</kbd> INTERACT</span>
+        <span id="mouse-control-hint"><kbd>ESC</kbd> RELEASE MOUSE</span>
+      </div>
+
+      <div id="speech-layer" aria-live="polite"></div>
+      <div id="message-stack"></div>
+      <div id="danger-flash"></div>
+      <div class="scanlines"></div>
+      <div class="noise"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <section id="start-screen" class="screen">
+      <div class="poster-mark">09</div>
+      <div class="start-copy">
+        <span class="eyebrow">YOU GET THE TRIP YOU NEED</span>
+        <h1>3ML<br /><em>FUN</em></h1>
+        <p>
+          Talk to people in the smoking area or WC...
+        </p>
+        <button id="start-button">
+          <span>ENTER</span>
+          <small>Special Tactics and Rescue Service</small>
+        </button>
+
+      </div>
+      <div class="advisory">ARE YOU READY?</div>
+    </section>
+
+    <section id="end-screen" class="screen hidden">
+      <div class="result-card">
+        <span class="eyebrow" id="result-kicker">SIGNAL RESTORED</span>
+        <h2 id="result-title">THE FLOOR<br />IS ALIVE</h2>
+        <p id="result-copy">You carried the room through the drop.</p>
+        <div class="result-grid">
+          <div><span>REVIVED</span><strong id="result-revived">8</strong></div>
+          <div><span>TIME</span><strong id="result-time">02:10</strong></div>
+          <div><span>FINAL VIBE</span><strong id="result-vibe">84%</strong></div>
+        </div>
+        <button id="restart-button">RUN IT BACK</button>
+      </div>
+    </section>
+
+    <div id="pause-card" class="hidden">
+      <span>MOUSE RELEASED</span>
+      <strong>CLICK TO RETURN TO THE FLOOR</strong>
+    </div>
+  </div>
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
